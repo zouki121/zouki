@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zouki — Log & Trig Kalkulačka</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="calculator">
+    <div class="display">
+      <div class="display-expression" id="expression"></div>
+      <div class="display-result" id="result">0</div>
+      <div class="display-dms" id="dmsResult"></div>
+    </div>
+
+    <div class="mode-bar">
+      <button class="mode-btn active" id="btnDeg" onclick="setAngleMode('DEG')">DEG</button>
+      <button class="mode-btn" id="btnRad" onclick="setAngleMode('RAD')">RAD</button>
+      <button class="mode-btn" id="btnDms" onclick="setAngleMode('DMS')">DMS</button>
+      <button class="mode-btn inverse-btn" id="btnInv" onclick="toggleInverse()">2nd</button>
+    </div>
+
+    <div class="dms-inputs" id="dmsInputs">
+      <div class="dms-field">
+        <input type="number" id="dmsDeg" placeholder="0" min="0" max="360">
+        <label>°</label>
+      </div>
+      <div class="dms-field">
+        <input type="number" id="dmsMin" placeholder="0" min="0" max="59">
+        <label>′</label>
+      </div>
+      <div class="dms-field">
+        <input type="number" id="dmsSec" placeholder="0" min="0" max="59" step="0.001">
+        <label>″</label>
+      </div>
+      <button class="dms-apply" onclick="applyDms()">→</button>
+    </div>
+
+    <div class="buttons">
+      <!-- Row 1: trig -->
+      <button class="btn fn" id="btnSin" onclick="applyFn('sin')">sin</button>
+      <button class="btn fn" id="btnCos" onclick="applyFn('cos')">cos</button>
+      <button class="btn fn" id="btnTan" onclick="applyFn('tan')">tan</button>
+      <button class="btn fn accent" onclick="applyFn('pow2')">x²</button>
+
+      <!-- Row 2: log -->
+      <button class="btn fn" id="btnLog" onclick="applyFn('log')">log</button>
+      <button class="btn fn" id="btnLn" onclick="applyFn('ln')">ln</button>
+      <button class="btn fn" id="btnSqrt" onclick="applyFn('sqrt')">√</button>
+      <button class="btn fn accent" onclick="applyFn('inv')">1/x</button>
+
+      <!-- Row 3 -->
+      <button class="btn op" onclick="clearAll()">C</button>
+      <button class="btn op" onclick="clearEntry()">CE</button>
+      <button class="btn op" onclick="backspace()">⌫</button>
+      <button class="btn op" onclick="appendOp('/')">÷</button>
+
+      <!-- Row 4 -->
+      <button class="btn num" onclick="appendNum('7')">7</button>
+      <button class="btn num" onclick="appendNum('8')">8</button>
+      <button class="btn num" onclick="appendNum('9')">9</button>
+      <button class="btn op" onclick="appendOp('*')">×</button>
+
+      <!-- Row 5 -->
+      <button class="btn num" onclick="appendNum('4')">4</button>
+      <button class="btn num" onclick="appendNum('5')">5</button>
+      <button class="btn num" onclick="appendNum('6')">6</button>
+      <button class="btn op" onclick="appendOp('-')">−</button>
+
+      <!-- Row 6 -->
+      <button class="btn num" onclick="appendNum('1')">1</button>
+      <button class="btn num" onclick="appendNum('2')">2</button>
+      <button class="btn num" onclick="appendNum('3')">3</button>
+      <button class="btn op" onclick="appendOp('+')">+</button>
+
+      <!-- Row 7 -->
+      <button class="btn num" onclick="toggleSign()">+/−</button>
+      <button class="btn num" onclick="appendNum('0')">0</button>
+      <button class="btn num" onclick="appendDot()">.</button>
+      <button class="btn eq" onclick="calculate()">=</button>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
